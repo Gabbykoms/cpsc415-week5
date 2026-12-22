@@ -148,3 +148,23 @@ E       AssertionError: assert 'Bake Sale - CS Club' == 'CS Club Bake Sale'
 **Spec ambiguity, not a misread.** The receipt prints `Bake Sale - CS Club`, and both models copied it faithfully. The key writes the name in a different order. Exact matching (Gabriel's spec correction) surfaces this instead of hiding it. The key is not edited.
 
 **What differed:** nothing in accuracy. Both read every number, the negative discount, the faded hardware receipt and its two-digit year, and returned `null` for the bake sale's missing year. MiMo used about a third fewer input tokens for the same image (about 640 vs 960) and about 40% fewer output tokens with reasoning off, so it cost about a fifth as much. MiniMax's largest output was on the bookstore receipt (630 tokens), the one with the most lines and two quantity lines.
+
+## Step 6: Linter
+
+`uvx ruff check .` (ruff isn't installed in the project; see `spec.md`). Ruff picked up a rule set much wider than its defaults (about 400 rules enabled) from configuration outside this repository.
+```
+PIE810 Call `startswith` once with a `tuple`
+  --> .claude/hooks/guard.py:28:12
+BLE001 Do not catch blind exception: `Exception`
+  --> tests/test_eval.py:38:16
+Found 2 errors.
+```
+- **BLE001, fixed.** The eval caught every `Exception` as a "failed read", which would have hidden a real bug (e.g. a `TypeError` in the checker). It now catches only `ReadError`, `ConfigError` and `OSError`; anything else crashes the test loudly.
+- **PIE810, left as is.** `guard.py` is the course's hook, copied unchanged. The finding is style only (no change in behavior), and editing the guardrail to satisfy a linter is not worth the risk.
+
+After the fix: `Found 1 error.` (the PIE810 above), and the full suite passes:
+```
+$ .venv/bin/pytest -q
+59 passed in 12.51s
+```
+**Non-determinism seen here.** That run included the eval on MiniMax, and this time `test_merchant[receipt-05.png]` **passed**: the model returned `CS Club Bake Sale` instead of copying `Bake Sale - CS Club`. Same image, same prompt, different answer. One eval run is a sample, not a guarantee, and the bake-sale merchant sits right on the ambiguity in the spec.

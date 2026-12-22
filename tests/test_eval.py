@@ -12,7 +12,8 @@ import pytest
 
 import receipt  # noqa: F401  loads .env before the key check below
 from receipts.checker import check
-from receipts.reader import DEFAULT_MODEL, read_receipt
+from receipts.parse import ReadError
+from receipts.reader import DEFAULT_MODEL, ConfigError, read_receipt
 
 RECEIPT_DIR = Path(os.environ.get("RECEIPT_DIR", "images"))
 EXPECTED = json.loads((RECEIPT_DIR / "expected.json").read_text())
@@ -35,7 +36,7 @@ def read(name):
             r["problems"] = check(r)
             _reads[name] = (r, usage, None)
             print(f"\n[{MODEL}] {name}: {usage.get('prompt_tokens')} in, {usage.get('completion_tokens')} out")
-        except Exception as e:
+        except (ReadError, ConfigError, OSError) as e:
             _reads[name] = (None, {}, e)
             print(f"\n[{MODEL}] {name}: failed read: {e}")
     r, _, error = _reads[name]
