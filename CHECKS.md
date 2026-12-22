@@ -106,3 +106,14 @@ tests/test_parse.py ...........                                          [100%]
 ============================== 29 passed in 0.03s ==============================
 ```
 The two failure tests replace `urllib.request.urlopen` with a function that fails the test, so they prove the program exits before any network call.
+
+**Manual check with the key** (`minimax/minimax-m3`, reasoning on):
+```
+$ python3 receipt.py images/receipt-01.png
+tokens: 911 in, 301 out
+{ "merchant": "MATHER DINING HALL", "date": "2026-10-02",
+  "items": [Chicken wrap 7.49, Side salad 3.25, Iced tea 2.10],
+  "subtotal": 12.84, "discount": null, "tax": 0.82, "total": 13.66, "problems": [] }
+MATHER DINING HALL · 2026-10-02 · $13.66 · OK
+```
+Every number is right and the checker finds no problems. The merchant came back in capitals, exactly as printed. The key says `Mather Dining Hall`, so under the exact-match rule the eval will fail this field. That's a spec ambiguity (the prompt says "copy as printed"; the key uses title case), not a misread.
