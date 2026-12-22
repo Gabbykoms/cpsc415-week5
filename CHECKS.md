@@ -117,3 +117,10 @@ tokens: 911 in, 301 out
 MATHER DINING HALL · 2026-10-02 · $13.66 · OK
 ```
 Every number is right and the checker finds no problems. The merchant came back in capitals, exactly as printed. The key says `Mather Dining Hall`, so under the exact-match rule the eval will fail this field. That's a spec ambiguity (the prompt says "copy as printed"; the key uses title case), not a misread.
+
+**Prompt change (Gabriel's choice):** the prompt now asks for the merchant in normal capitalization, using a neutral example that isn't a course receipt. Rerun:
+```
+$ python3 receipt.py images/receipt-01.png
+tokens: 958 in, 252 out
+Mather Dining Hall · 2026-10-02 · $13.66 · OK
+```

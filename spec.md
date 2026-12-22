@@ -11,7 +11,7 @@ Implements [intent/receipts.md](intent/receipts.md): one receipt photo in, check
 - **Model:** `minimax/minimax-m3` (class model), compared with `xiaomi/mimo-v2.6-flash` (cheaper) on the five course receipts. Chosen through `CHAT_MODEL`. **Reasoning is a per-model setting:** on for MiniMax, which needs it to read the faded date; off for MiMo, which otherwise spends its whole output budget thinking and returns empty content (`finish_reason: length`). It can be overridden with `CHAT_REASONING=on|off`. The comparison results go in `CHECKS.md`.
 - **Interfaces:**
   - `python3 receipt.py <image>` prints the receipt JSON, then one summary line.
-  - Env: `OPENROUTER_API_KEY` (required, never printed), `CHAT_MODEL` (default `minimax/minimax-m3`), `CHAT_REASONING` (optional override), `OPENROUTER_BASE_URL` (default `https://openrouter.ai/api/v1`).
+  - Env: `OPENROUTER_API_KEY` (required, never printed; may also come from a local, gitignored `.env`, with real environment variables taking precedence), `CHAT_MODEL` (default `minimax/minimax-m3`), `CHAT_REASONING` (optional override), `OPENROUTER_BASE_URL` (default `https://openrouter.ai/api/v1`).
   - Image sent as a base64 `data:` URL in an `image_url` content part.
 - **Dependencies:** Python standard library only (`urllib.request`, `json`, `base64`, `os`, `sys`, `pathlib`, `re`, `argparse`).
 
@@ -44,7 +44,7 @@ Implements [intent/receipts.md](intent/receipts.md): one receipt photo in, check
 Any field not printed on the receipt is `null`. `quantity` defaults to 1 when not printed.
 
 ## Behavior
-1. The reader returns the JSON shape above for an image.
+1. The reader returns the JSON shape above for an image. The prompt asks for the merchant in normal capitalization ("Joe's Pizza Shop", not "JOE'S PIZZA SHOP"), because the key is written that way and matching is exact. The example is deliberately not one of the course receipts.
 2. The date is ISO `YYYY-MM-DD`. A two-digit year `26` means 2026. **If no year is printed, `date` is `null`**; the year is never guessed.
 3. Each printed item line is one entry in `items`, however many units it covers (`2 x Blue book` is one item with `quantity: 2`).
 4. The discount is stored as a **negative** number (or `null` if none). The total is checked as subtotal + discount + tax.

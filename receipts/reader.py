@@ -24,6 +24,8 @@ PROMPT = """Read this receipt and reply with only a JSON object, no other text, 
  "items": [{"name": string, "quantity": number, "unit_price": number or null, "line_total": number}],
  "subtotal": number or null, "discount": number or null, "tax": number or null, "total": number or null}
 Rules:
+- merchant: the business name in normal capitalization, as it would be written in a sentence
+  (e.g. "Joe's Pizza Shop", not "JOE'S PIZZA SHOP"). Leave out addresses and slogans.
 - One entry in items per printed item line. quantity is 1 unless the line prints a count.
 - unit_price only if the receipt prints a per-unit price, otherwise null.
 - date: convert to YYYY-MM-DD. If the year is not printed, date is null; never guess a year.
