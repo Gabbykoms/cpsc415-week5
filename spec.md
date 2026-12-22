@@ -26,6 +26,7 @@ Implements [intent/receipts.md](intent/receipts.md): one receipt photo in, check
 - **No-key tests** (`tests/test_checker.py`, `tests/test_parse.py`): checker and JSON parsing on hand-written inputs.
 - **Eval** (`tests/test_eval.py`, marked `eval`): calls the model **once per image** and compares with `expected.json`. Skipped when `OPENROUTER_API_KEY` is unset. Folder is chosen by `RECEIPT_DIR` (default `images`).
 - **Dependencies:** `pytest`. **Why:** test discovery, `skipif` for the key, markers to separate the eval, and readable failure output. Writing it by hand with `unittest` is possible, but parametrizing over images and skipping are clumsier. Installed in `.venv`, listed in `requirements.txt`.
+- **Dev tool:** `ruff`, run as `uvx ruff check .`. **Why:** the lab requires linter findings in `CHECKS.md`, and a linter reads every line, catching unused imports, undefined names and bare `except:` that tests only catch on paths they exercise. It's run through `uvx` and not installed in the project or listed in `requirements.txt`, because the program never imports it.
 
 ## Receipt JSON shape
 ```json
