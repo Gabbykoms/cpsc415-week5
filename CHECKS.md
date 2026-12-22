@@ -124,3 +124,27 @@ $ python3 receipt.py images/receipt-01.png
 tokens: 958 in, 252 out
 Mather Dining Hall · 2026-10-02 · $13.66 · OK
 ```
+
+## Step 5: Eval, two models on the five course receipts
+
+`pytest -m eval -s`, one model call per image. Tests per receipt: total, item count, date, merchant (exact), no checker problems. Only `CHAT_MODEL` changed between runs.
+
+| Receipt | What it tests | MiniMax M3 (reasoning on) | MiMo v2.6 Flash (reasoning off) |
+|---|---|---|---|
+| 01 Mather Dining Hall | clean baseline | 5/5 · 958 in / 252 out | 5/5 · 641 in / 202 out |
+| 02 Trinity Bookstore | quantities, US date | 5/5 · 958 in / 630 out | 5/5 · 641 in / 322 out |
+| 03 Long Walk Coffee | negative discount, written date | 5/5 · 958 in / 255 out | 5/5 · 641 in / 158 out |
+| 04 Hartford Hardware | tilted, faded photo, 2-digit year | 5/5 · 1006 in / 373 out | 5/5 · 707 in / 195 out |
+| 05 CS Club Bake Sale | no year, no subtotal or tax, handwriting font | 4/5 · 958 in / 285 out | 4/5 · 641 in / 171 out |
+| **Total** | | **29/30** · 4838 in / 1795 out · ≈ $0.0036 | **29/30** · 3271 in / 1048 out · ≈ $0.0008 |
+
+Cost uses the prices in `spec.md` ($0.30/$1.20 and $0.14/$0.28 per million tokens).
+
+**The one failure, on both models:**
+```
+FAILED tests/test_eval.py::test_merchant[receipt-05.png]
+E       AssertionError: assert 'Bake Sale - CS Club' == 'CS Club Bake Sale'
+```
+**Spec ambiguity, not a misread.** The receipt prints `Bake Sale - CS Club`, and both models copied it faithfully. The key writes the name in a different order. Exact matching (Gabriel's spec correction) surfaces this instead of hiding it. The key is not edited.
+
+**What differed:** nothing in accuracy. Both read every number, the negative discount, the faded hardware receipt and its two-digit year, and returned `null` for the bake sale's missing year. MiMo used about a third fewer input tokens for the same image (about 640 vs 960) and about 40% fewer output tokens with reasoning off, so it cost about a fifth as much. MiniMax's largest output was on the bookstore receipt (630 tokens), the one with the most lines and two quantity lines.
