@@ -43,3 +43,40 @@ subtotal + discount + tax = 13.31, total says 11.01, off by 2.30
 Gel pen: 3 x 0.89 = 2.67, line says 2.76, off by 0.09
 items + discount + tax = 6.50, total says 7.00, off by 0.50
 ```
+
+## Step 3: Parser
+
+**Red** (commit `8ada90e`, `receipts/parse.py` a stub raising `NotImplementedError`):
+```
+$ .venv/bin/pytest tests/test_parse.py
+FAILED tests/test_parse.py::test_plain_json - NotImplementedError
+FAILED tests/test_parse.py::test_json_in_code_fence - NotImplementedError
+FAILED tests/test_parse.py::test_json_inside_prose - NotImplementedError
+FAILED tests/test_parse.py::test_reply_with_no_json_is_a_failed_read - NotImp...
+FAILED tests/test_parse.py::test_empty_reply_is_a_failed_read - NotImplemente...
+FAILED tests/test_parse.py::test_broken_json_is_a_failed_read_not_a_crash - N...
+FAILED tests/test_parse.py::test_numbers_as_text_are_converted - NotImplement...
+FAILED tests/test_parse.py::test_unconvertible_number_becomes_null - NotImple...
+FAILED tests/test_parse.py::test_missing_year_date_stays_null - NotImplemente...
+FAILED tests/test_parse.py::test_missing_quantity_becomes_one - NotImplemente...
+FAILED tests/test_parse.py::test_missing_fields_are_present_as_null - NotImpl...
+============================== 11 failed in 0.04s ==============================
+```
+
+**Green** (after writing `receipts/parse.py`; full suite, checker still passing):
+```
+$ .venv/bin/pytest -v
+tests/test_parse.py::test_plain_json PASSED                              [ 52%]
+tests/test_parse.py::test_json_in_code_fence PASSED                      [ 57%]
+tests/test_parse.py::test_json_inside_prose PASSED                       [ 61%]
+tests/test_parse.py::test_reply_with_no_json_is_a_failed_read PASSED     [ 66%]
+tests/test_parse.py::test_empty_reply_is_a_failed_read PASSED            [ 71%]
+tests/test_parse.py::test_broken_json_is_a_failed_read_not_a_crash PASSED [ 76%]
+tests/test_parse.py::test_numbers_as_text_are_converted PASSED           [ 80%]
+tests/test_parse.py::test_unconvertible_number_becomes_null PASSED       [ 85%]
+tests/test_parse.py::test_missing_year_date_stays_null PASSED            [ 90%]
+tests/test_parse.py::test_missing_quantity_becomes_one PASSED            [ 95%]
+tests/test_parse.py::test_missing_fields_are_present_as_null PASSED      [100%]
+============================== 21 passed in 0.02s ==============================
+```
+Dates are not converted in code: the prompt asks the model for `YYYY-MM-DD`, and the eval checks whether it complied.
