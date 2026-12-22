@@ -228,3 +228,50 @@ After restoring, the key is unchanged in git (`git status` shows nothing under `
 $ pytest -m eval -k receipt-01 -q
 6 passed, 53 deselected in 2.54s
 ```
+
+## Step 8: My own receipts
+
+Two real receipts, photographed by hand (no card numbers or customer names), in `my-receipts/`. Answer key `my-receipts/expected.json` written by Gabriel:
+
+| File | Merchant | Date | Item lines | Total | Gabriel's notes |
+|---|---|---|---|---|---|
+| `shahs-halal.jpeg` | Shahs Halal Middletown | 2025-11-16 | 3 | 339.13 | Grand total = 315.91 subtotal + 23.22 tax |
+| `tunnel-lounge.jpeg` | Tunnel Lounge | 2025-06-13 | 3 | 588.50 | Printed day first (13-06-2025). Ghana cedis, treated as dollars. 588.50 = 535.00 items + 53.50 service; the levies and VAT printed below it are a breakdown of tax **already included** |
+
+### Eval: `RECEIPT_DIR=my-receipts pytest -m eval -s`
+```
+[minimax/minimax-m3] shahs-halal.jpeg: failed read: empty reply from minimax/minimax-m3 (finish_reason: length)
+[minimax/minimax-m3] tunnel-lounge.jpeg: 1462 in, 431 out
+FAILED test_total / test_item_count / test_date / test_merchant / test_no_problems [shahs-halal.jpeg]   (failed read)
+FAILED test_no_problems[tunnel-lounge.jpeg] - ['items + discount + tax = 535.00, total says 588.50, off by 53.50']
+6 failed, 6 passed
+
+[xiaomi/mimo-v2.6-flash] shahs-halal.jpeg: 422 in, 170 out
+[xiaomi/mimo-v2.6-flash] tunnel-lounge.jpeg: 1025 in, 202 out
+FAILED test_merchant[shahs-halal.jpeg] - assert 'Shahs Halal MiddleTown' == 'Shahs Halal Middletown'
+FAILED test_no_problems[tunnel-lounge.jpeg] - ['items sum t...off by 53.50']
+2 failed, 10 passed
+```
+
+A second read of each, to see the full JSON:
+```
+minimax  shahs-halal:   FAILED READ: empty reply (finish_reason: length)
+minimax  tunnel-lounge: total 588.50, subtotal/tax null, items 285 + 100 + 150   2273 tokens out
+         problems: items + discount + tax = 535.00, total says 588.50, off by 53.50
+mimo     shahs-halal:   merchant "Shahs Halal Middletown", date 2025-11-16, total 339.13
+         items: ('Baillava', 1, 3.99, 35.91), ('25-Combo Rice', 1, 268, 268), ('Item', 1, 20, 20)
+         problems: Baillava: 1 x 3.99 = 3.99, line says 35.91, off by 31.92
+                   items sum to 323.91, subtotal says 315.91, off by 8.00
+mimo     tunnel-lounge: total 588.50, tax 99.68 (the levies + VAT summed), subtotal null
+         problems: items + discount + tax = 634.68, total says 588.50, off by 46.18
+```
+
+### What went wrong, and whether the checker caught it
+
+**Shahs Halal, MiniMax: failed read, model limit.** Both attempts used up the whole 4,000-token output budget on hidden reasoning and returned nothing (`finish_reason: length`). This is the MiMo problem from the setup page, now on MiniMax, triggered by a hand-held, low-resolution photo with dense quantity lines. The program reported it as a failed read and didn't crash (spec behavior 5). The course receipts never triggered it.
+
+**Shahs Halal, MiMo: model misread, caught by the checker.** In the second read, MiMo dropped the quantity on the baklava line (`1 x 3.99` instead of `9 x 3.99 = 35.91`), read `260` as `268` on the combo rice, and spelled "Baklava" as "Baillava". The total, date and merchant were right, so `test_total` alone would have passed. **The checker caught both number errors**: `quantity × unit price ≠ line total` (off by 31.92) and `items ≠ subtotal` (off by 8.00). That's exactly why the arithmetic is checked in code rather than trusted. In the eval run it read cleanly but wrote `MiddleTown` as printed, and exact matching failed it; the second read wrote `Middletown`. That's the same non-determinism as the bake sale.
+
+**Tunnel Lounge, both models: spec gap.** The JSON shape has no field for a **service charge**, so both models had nowhere to put the 53.50, and the checker correctly found that the items (535.00) don't reach the total (588.50). MiMo then added the included levies and VAT (99.68) as `tax`, making the gap worse (634.68 vs 588.50). Under this receipt's rules those are already inside the total. Neither model misread anything; the spec assumes US-style receipts where tax is added on top and there's no service line. Fixing it would mean adding a `service` (or `fees`) field and a way to mark tax as included. Not done here, because the spec is approved; it's recorded as a finding.
+
+Both models read the day-first date `13-06-2025` correctly as `2025-06-13`.
