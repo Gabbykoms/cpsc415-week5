@@ -4,20 +4,24 @@
      Graded: does it reflect how the team actually works? -->
 
 ## What this repository is
-One paragraph. Link to the current `spec.md`.
+A receipt reader: one receipt image goes to a vision model through OpenRouter, which returns JSON; plain code then checks the arithmetic and reports problems without fixing them. See [spec.md](spec.md).
 
 ## Commands
 ```
-# build
-# test
-# run
-# lint
+# setup   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# test    .venv/bin/pytest -m "not eval"          (no key, free)
+# eval    .venv/bin/pytest -m eval -s             (needs OPENROUTER_API_KEY or .env; costs money)
+#         RECEIPT_DIR=my-receipts / CHAT_MODEL=xiaomi/mimo-v2.6-flash to switch folder or model
+# run     .venv/bin/python receipt.py images/receipt-01.png
+# lint    uvx ruff check .
 ```
 
 ## Conventions
-- Language and style rules the agent must follow.
-- Where tests live and how they are named.
-- Branch and PR naming.
+- Python 3, standard library only in the program; `pytest` is the only dependency.
+- Package code in `receipts/`; the CLI is `receipt.py`. Money is compared in whole cents.
+- Tests in `tests/test_*.py`. Model-calling tests carry the `eval` marker, call the model once per image, and skip without a key.
+- Tests first: write the tests, show the red run, commit, then write the code and show the green run. Paste both into `CHECKS.md`.
+- Keep `2>&1` and other redirects out of commands that name `images/` or `expected.json`; the guard reads `>` as a write.
 
 ## Working rules
 
@@ -38,3 +42,4 @@ For an introductory lab, follow its explicitly assigned stages; the full chain b
 
 ## Common mistakes
 Things the agent got wrong before and must not repeat. Add to this list as they happen.
+- A read-only command that named `images/expected.json` and also used `2>&1` was blocked by the guard (CHECKS.md, step 7). Run them separately.
