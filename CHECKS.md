@@ -80,3 +80,29 @@ tests/test_parse.py::test_missing_fields_are_present_as_null PASSED      [100%]
 ============================== 21 passed in 0.02s ==============================
 ```
 Dates are not converted in code: the prompt asks the model for `YYYY-MM-DD`, and the eval checks whether it complied.
+
+## Step 4: Reader, summary line, CLI
+
+**Red** (commit `0c86113`, stubs for `reader.py`, `summary.py`, `receipt.py`):
+```
+$ .venv/bin/pytest tests/test_cli.py
+FAILED tests/test_cli.py::test_summary_ok - NotImplementedError
+FAILED tests/test_cli.py::test_summary_counts_problems - NotImplementedError
+FAILED tests/test_cli.py::test_summary_one_problem_and_no_date - NotImplement...
+FAILED tests/test_cli.py::test_request_sends_image_as_data_url - NotImplement...
+FAILED tests/test_cli.py::test_reasoning_is_off_for_mimo_and_left_on_for_minimax
+FAILED tests/test_cli.py::test_reasoning_override - NotImplementedError
+FAILED tests/test_cli.py::test_missing_key_exits_1_before_any_call - NotImple...
+FAILED tests/test_cli.py::test_missing_image_exits_1_before_any_call - NotImp...
+============================== 8 failed in 0.04s ===============================
+```
+
+**Green:**
+```
+$ .venv/bin/pytest
+tests/test_checker.py ..........                                         [ 34%]
+tests/test_cli.py ........                                               [ 62%]
+tests/test_parse.py ...........                                          [100%]
+============================== 29 passed in 0.03s ==============================
+```
+The two failure tests replace `urllib.request.urlopen` with a function that fails the test, so they prove the program exits before any network call.
