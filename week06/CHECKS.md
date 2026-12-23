@@ -94,7 +94,7 @@ Run by Gabriel in their own terminal, not through the agent: `minimax/minimax-m3
 | Muted, grey-heavy palette; featureless mannequin | True, and both are requirements of the prompt family, not faults |
 | No clear hierarchy | Opinion |
 
-Of its concrete claims about what is in the image, one was true and new to nothing (the doubled text), and three were false (popped collar, grey shoes, dead centre). The rest were design opinions the checklist never asked for. It came close to the one thing only a person had noticed, the missing shoes, but described it wrongly.
+Of its concrete claims about what is in the image, one was true and already caught by the checklist (the doubled text), and three were false (popped collar, grey shoes, dead centre). The rest were design opinions the checklist never asked for. It came close to the one thing only a person had noticed, the missing shoes, but described it wrongly.
 
 ### Which check caught what
 
