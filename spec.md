@@ -80,3 +80,50 @@ From the intent: totals across receipts or over time, storing receipts, bank sta
 ## Review
 - **Student correction:** Gabriel changed the eval's merchant match from "same words in any order" to an exact match, so that name differences between the receipt and the key show up as findings instead of being hidden.
 - **Approved by:** Gabriel Koomson, 2026-12-22
+
+## Week 6: image set
+
+Intent: [intent/image-set.md](intent/image-set.md). Everything lives in `week06/`.
+
+### Generator
+- **What it does:** Reads `prompts.json` (five prompts, each with `name`, `prompt`, `seed`, `requirements`, `expected_text`), calls the OpenRouter Image API once per prompt, saves each image, and writes `<out>/manifest.json` with, per image: `name`, `prompt`, `seed`, `model`, `media_type`, `file`, `cost` (from `usage.cost` in the reply, not estimated), `seconds`, and the prompt's `requirements` and `expected_text`.
+- **Language:** Python 3. **Why:** continues Weeks 2–5; the guard hook, the course examples and FitLab's backend are Python, so the code can move into the team repository unchanged.
+- **Model:** `black-forest-labs/flux.2-klein-4b` (default; about $0.014 per image). **Comparison:** `google/gemini-3.1-flash-lite-image` (about $0.034 per 1:1 image, priced per image token, accepts `seed` and `aspect_ratio`, adds a SynthID watermark), run on one prompt with `--model`. Aspect ratio 1:1 for both.
+- **Interfaces:** `python3 generate.py prompts.json --out images [--model M] [--only NAME]`. Env: `OPENROUTER_API_KEY`, from the environment or the gitignored `.env`.
+- **Dependencies:** `openrouter` (the official OpenRouter Python SDK). **Why:** the Image API is a different endpoint and body from chat; `client.images.generate` builds it and returns typed `data[0].b64_json`, `media_type` and `usage.cost`, and `client.chat.send` covers the critique, so both calls share one client instead of two hand-built `urllib` requests. **What it hides:** its `reasoning` object has only `effort`, so reasoning is turned off with `{"effort": "none"}`, not `{"enabled": False}`. Installed in `.venv`, listed in `requirements.txt`.
+
+### Critic-checker
+- **What it does:** Sends each image in a manifest to a vision model with the prompt's requirements as a numbered yes/no checklist plus one narrow question ("read the text on the placard exactly as printed"), parses the JSON reply, and then, in plain code, checks the reply against the requirements. With `--compare A B`, reports where two critique files disagree. No model in the checking.
+- **Language:** Python 3, same as the generator.
+- **Model:** `minimax/minimax-m3` (critic; reasoning on). **Second model used to check it:** `xiaomi/mimo-v2.6-flash` (reasoning off, `{"effort": "none"}`).
+- **Interfaces:** `python3 critique.py <manifest> [--model M] [--out critique.json]`; `python3 critique.py --compare A B`. Pure functions, importable by tests: `extract_json(text)`, `check_critique(requirements, reply)`, `compare_text(expected, read)`, `compare_critiques(a, b)`.
+- **Dependencies:** `openrouter` (above).
+
+### Tests
+- **No-key tests** (`week06/tests/`): every checker behavior below on hand-written replies. Run in under a second.
+- **Live tests** (marked `eval`): one generation and one critique, skipped when `OPENROUTER_API_KEY` is unset. Never call a model in a loop.
+- **Dependencies:** `pytest` (above, Week 5). `ruff` run as `uvx ruff check week06`.
+
+### Behaviors
+1. The generator makes exactly one Image API call per prompt, with that prompt's seed and aspect ratio 1:1.
+2. Each image is saved with the extension of its `media_type` (`image/jpeg` → `.jpg`, `image/png` → `.png`, `image/webp` → `.webp`).
+3. The manifest records `cost` from `usage.cost` in the reply. If the reply has no cost, it records `null`; it never estimates.
+4. With no key set, `generate.py` and `critique.py` print one line saying so and exit 1, before any request.
+5. The critique prompt numbers the requirements and asks for JSON: `{"answers": [{"requirement": <number>, "met": true|false}], "text_read": "<text exactly as printed>"}`.
+6. A critique with no JSON object in it is a **failed critique**: recorded with the raw reply and counted as a failure, never a crash.
+7. JSON inside prose or a code fence is extracted and used.
+8. A requirement the critic said is not met is reported as **unmet**, naming the requirement.
+9. A requirement the critic did not answer is reported as **unanswered** and counts as a problem.
+10. An answer for a requirement number that was not asked is reported as **invented** and counts as a problem.
+11. An answer whose `met` is not a boolean is treated as unanswered.
+12. **Expected text is compared in code**, not by the critic: `text_read` must equal `expected_text` after trimming outer whitespace, ignoring case; every letter must match. `"PREPPY"` against `"PREPY"` is a mismatch; `"Preppy"` is a match, because a critic reporting capitals in lowercase is not a misspelling.
+13. A critique is **ok** only when every requirement is answered and met, nothing is invented, and the text matches.
+14. `--compare` lists, per image, each requirement where the two critics gave different answers, and any difference in `text_read`.
+15. The critique file records, per image, the model, the raw reply, the parsed answers, the problems, the cost and the seconds.
+
+### Cost estimate
+Five FLUX images ≈ $0.07, one seed re-run ≈ $0.014, one comparison image ≈ $0.034, ten critiques (two models) ≈ $0.02. About **$0.15** for the whole eval. Running it in a loop multiplies that per run.
+
+### Review
+- **Student correction:** Gabriel changed the placard comparison (behavior 12) from exact case to case-insensitive, so a critic that writes the capitals in lowercase is not counted as a misread; spelling still has to match letter for letter.
+- **Approved by:** Gabriel Koomson, 2026-12-22
