@@ -120,10 +120,12 @@ Intent: [intent/image-set.md](intent/image-set.md). Everything lives in `week06/
 13. A critique is **ok** only when every requirement is answered and met, nothing is invented, and the text matches.
 14. `--compare` lists, per image, each requirement where the two critics gave different answers, and any difference in `text_read`.
 15. The critique file records, per image, the model, the raw reply, the parsed answers, the problems, the cost and the seconds.
+16. `generate.py` refuses to write into an `--out` folder that already holds a `manifest.json` unless `--force` is given, and both CLIs print the run's total cost at the end, so an accidental re-run neither re-bills silently nor overwrites the images `CHECKS.md` describes.
 
 ### Cost estimate
 Five FLUX images ≈ $0.07, one seed re-run ≈ $0.014, one comparison image ≈ $0.034, ten critiques (two models) ≈ $0.02. About **$0.15** for the whole eval. Running it in a loop multiplies that per run.
 
 ### Review
 - **Student correction:** Gabriel changed the placard comparison (behavior 12) from exact case to case-insensitive, so a critic that writes the capitals in lowercase is not counted as a misread; spelling still has to match letter for letter.
+- **Plan question (cost in a loop):** added behavior 16.
 - **Approved by:** Gabriel Koomson, 2026-12-22
