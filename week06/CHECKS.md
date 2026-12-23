@@ -99,3 +99,28 @@ Of its concrete claims about what is in the image, one was true and already caug
 ### Which check caught what
 
 The narrow checklist on MiniMax caught the doubled "PREPPY". The text read compared in code caught it on MiMo even though MiMo's own yes/no answer missed it. Only a person looking caught the mangled "T" in MINIMALIST and the missing shoes on preppy, because both critics normalized the text and shoes were never a requirement. For Team Project 1's critique path I would keep the checklist with text compared in code, run a second model only to flag disagreements, and send every disagreement or unmet requirement to a person; I would not use the open-ended critique, which made three false claims about one image.
+
+## Review (lab step 6)
+
+**PR:** https://github.com/Gabbykoms/fitlab/pull/12 (`week06-gabriel` → `main` in the Team Project 1 repository, FitLab). It adds `imagesets/gabriel-aesthetics/` (this set), `tests/test_imagesets.py` (no-key checks on every committed set, committed red before the set), spec 11.4 and a README row. It adds files only; no app code changes.
+
+**Gate:** `gate.sh` installed as `.git/hooks/pre-push`. FitLab's full `pytest` run hangs during collection (on `main` too, before this branch): one file collects in 0.3 s, but `tests/` as a whole was still running after 60 s, with or without the browser tests. The hanging file was not found. With Gabriel's approval the branch was pushed with `--no-verify`, after running the gate's checks by hand on what the PR touches: `ruff check .` all passed; `pytest tests/test_imagesets.py tests/test_checklist.py` 16 passed. The PR says so.
+
+**Reviewer** (`examples/pr-review/review.py`, diff against `main`, with FitLab's `REVIEW.md` and `spec.md`):
+
+| Run | Model | Exit | Cost | Result |
+|---|---|---|---|---|
+| 1 | `minimax/minimax-m3` | 2 | $0.0122 | Empty reply: 2000 output tokens spent on hidden reasoning; no findings, no NONE. The gate fails closed |
+| 2 | `xiaomi/mimo-v2.6-flash` | **1** | $0.0043 | One finding, below |
+
+Findings by pass (posted on the PR as a comment):
+
+- **Pass 1:** none.
+- **Pass 2** (`tests/test_imagesets.py:16`), two parts:
+  - *No check that each file's extension matches its `media_type`.* **Fixed** in `b8b7c99`: the test now compares the suffix with the media type. Real for this set: `minimalist` is a PNG, the rest JPEG.
+  - *No test exercising `checklist.text_matches` against these sets' `expected_text`.* **Pushed back** on the PR: `text_matches` already has its own no-key test, and checking these sets' placard text needs a model reading each image, which is the billed eval, not a no-key test.
+- **Passes 3 and 4:** none.
+
+**Last exit code:** 1, from run 2, before the fix. The reviewer was not run again; the one finding is answered on the PR (fixed, and replied to).
+
+**Approved by:** pending. Waiting for Nadia or Patrick to approve PR #12; it will not be merged before then.
