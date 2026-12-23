@@ -2,10 +2,9 @@
 import json
 from types import SimpleNamespace
 
-import pytest
-
 import critique
 import generate
+import pytest
 
 REQS = ["There is a faceless display mannequin, not a real person", "The mannequin wears a blazer"]
 

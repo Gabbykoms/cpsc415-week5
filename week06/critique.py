@@ -11,7 +11,6 @@ plus the placard read, answered in one JSON object (spec, Week 6 behaviors 4-6,
 import argparse
 import base64
 import json
-import sys
 import time
 from pathlib import Path
 

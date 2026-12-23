@@ -2,9 +2,8 @@
 import json
 from types import SimpleNamespace
 
-import pytest
-
 import generate
+import pytest
 
 
 @pytest.fixture
