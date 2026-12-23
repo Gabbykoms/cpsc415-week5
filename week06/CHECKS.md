@@ -57,3 +57,45 @@ So for FLUX.2 klein the seed fixes the picture, not the file. A test of reproduc
 ### Comparison image model
 
 `--model google/gemini-3.1-flash-lite-image --only preppy`: **$0.03361975** from `usage.cost` (2.4x FLUX), 3.7 s, `image/jpeg`; it accepted `seed` and `aspect_ratio`. It met every requirement, and the critic agreed (`critique-nb.json`: ok, read `PREPPY`, $0.0005). It drew one placard on a wooden stand and added brown loafers, so it fixed the doubled text that FLUX produced on the same seed. The background is a textured wall and concrete floor rather than a plain light-grey studio; "plain studio" was in the prompt, not in the requirements, so the checker could not notice.
+
+## The critic checked (lab step 5)
+
+### Second model
+
+`python3 critique.py images/manifest.json --model xiaomi/mimo-v2.6-flash --out critique-mimo.json` ($0.0008 for five, reasoning off), then `python3 critique.py --compare critique.json critique-mimo.json`:
+
+```
+preppy
+  requirement 2: False vs True
+  text read: 'PREPPY' vs 'PREPPY\n\nPREPPY'
+1 image(s) where the two critics disagree. Look at those yourself.
+```
+
+| Image | Requirement | MiniMax M3 | MiMo v2.6 Flash | What I saw | Who was right |
+|---|---|---|---|---|---|
+| preppy | 2. The only text in the image is on the placard | false | true | "PREPPY" on the placard **and** on a second sign at the stand's base | MiniMax |
+| preppy | placard read | `PREPPY` | `PREPPY\n\nPREPPY` | two copies of the word | MiMo read what is there; MiniMax read only the placard, which is what was asked |
+
+MiMo contradicts itself: it read both copies of the word and still answered that the only text is on the placard. Its checklist answer would have passed the image; the code's comparison of its text read with `PREPPY` is what flagged it (text MISMATCH). On the other four images both critics agreed with each other and with me, including on `minimalist`, where both read `MINIMALIST` although the last "T" is two overlapping glyphs: both critics tidied it, so the code compared a clean word and passed it.
+
+### Open-ended critique
+
+Run by Gabriel in their own terminal, not through the agent: `minimax/minimax-m3`, `images/preppy.jpg`, *"Critique this poster. What is wrong with it?"*
+
+| Claim | True? |
+|---|---|
+| "PREPPY" appears twice, on the sign and as a label at the bottom | **True**; the same finding as the checklist's requirement 2 |
+| No brand, tagline, price or call to action | True but beside the point: it is a catalog shot, and the prompt asked for none. "Poster" in the question invited it |
+| "The shirt collar is popped while the shirt is tucked in" | **False.** The collar is open and lies flat under the lapels; nothing is popped |
+| "The plain gray shoes clash with the preppy aesthetic" | **False.** There are no shoes: those are the mannequin's bare grey feet. It noticed something wrong at the feet and described it wrongly |
+| No tie, pocket square, belt or watch | True; none were asked for |
+| Mannequin "placed dead-center with excessive empty space" | **False.** The mannequin is left of centre with the sign on the right |
+| Sign on a stick looks like a museum exhibit | Opinion; it is what the prompt asked for |
+| Muted, grey-heavy palette; featureless mannequin | True, and both are requirements of the prompt family, not faults |
+| No clear hierarchy | Opinion |
+
+Of its concrete claims about what is in the image, one was true and new to nothing (the doubled text), and three were false (popped collar, grey shoes, dead centre). The rest were design opinions the checklist never asked for. It came close to the one thing only a person had noticed, the missing shoes, but described it wrongly.
+
+### Which check caught what
+
+The narrow checklist on MiniMax caught the doubled "PREPPY". The text read compared in code caught it on MiMo even though MiMo's own yes/no answer missed it. Only a person looking caught the mangled "T" in MINIMALIST and the missing shoes on preppy, because both critics normalized the text and shoes were never a requirement. For Team Project 1's critique path I would keep the checklist with text compared in code, run a second model only to flag disagreements, and send every disagreement or unmet requirement to a person; I would not use the open-ended critique, which made three false claims about one image.

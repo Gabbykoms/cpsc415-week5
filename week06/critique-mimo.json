@@ -1,0 +1,212 @@
+[
+  {
+    "name": "minimalist",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "raw": "```json\n{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"MINIMALIST\"}\n```",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "MINIMALIST"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.000165438,
+    "seconds": 2.0,
+    "usage": {
+      "in": 1183,
+      "out": 65,
+      "cost": 0.000165438,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "streetwear",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "raw": "```json\n{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"STREETWEAR\"}\n```",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "STREETWEAR"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.000165186,
+    "seconds": 0.7,
+    "usage": {
+      "in": 1179,
+      "out": 66,
+      "cost": 0.000165186,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "preppy",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"PREPPY\\n\\nPREPPY\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "PREPPY\n\nPREPPY"
+    },
+    "check": {
+      "ok": false,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": false
+    },
+    "cost": 0.0001495296,
+    "seconds": 0.7,
+    "usage": {
+      "in": 1180,
+      "out": 66,
+      "cost": 0.0001495296,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "vintage",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "raw": "```json\n{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"VINTAGE\"}\n```",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "VINTAGE"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.000165186,
+    "seconds": 0.7,
+    "usage": {
+      "in": 1181,
+      "out": 65,
+      "cost": 0.000165186,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "boho",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"BOHO\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "BOHO"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.000163548,
+    "seconds": 0.7,
+    "usage": {
+      "in": 1178,
+      "out": 60,
+      "cost": 0.000163548,
+      "finish": "stop"
+    }
+  }
+]
