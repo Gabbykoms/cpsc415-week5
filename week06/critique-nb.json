@@ -1,0 +1,44 @@
+[
+  {
+    "name": "preppy",
+    "model": "minimax/minimax-m3",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"PREPPY\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "PREPPY"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.0005203,
+    "seconds": 1.0,
+    "usage": {
+      "in": 1682,
+      "out": 163,
+      "cost": 0.0005203,
+      "finish": "stop"
+    }
+  }
+]

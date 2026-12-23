@@ -1,0 +1,20 @@
+[
+  {
+    "name": "preppy",
+    "prompt": "Fashion catalog photograph of a faceless smooth grey display mannequin standing in a plain light-grey studio with no people, dressed for dinner out in a preppy style: a navy blazer, a striped button-down shirt and chinos. Beside the mannequin, a small white placard on a stand reads \"PREPPY\" in bold black capital letters. No other text or logos anywhere in the image.",
+    "seed": 703,
+    "requirements": [
+      "There is a faceless display mannequin, not a real person",
+      "The only text in the image is on the placard",
+      "The mannequin wears a blazer",
+      "The mannequin wears a striped shirt"
+    ],
+    "expected_text": "PREPPY",
+    "model": "black-forest-labs/flux.2-klein-4b",
+    "aspect_ratio": "1:1",
+    "file": "preppy.jpg",
+    "media_type": "image/jpeg",
+    "cost": 0.014,
+    "seconds": 3.8
+  }
+]

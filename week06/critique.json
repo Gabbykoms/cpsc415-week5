@@ -1,0 +1,214 @@
+[
+  {
+    "name": "minimalist",
+    "model": "minimax/minimax-m3",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"MINIMALIST\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "MINIMALIST"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.00062993,
+    "seconds": 1.9,
+    "usage": {
+      "in": 1687,
+      "out": 252,
+      "cost": 0.00062993,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "streetwear",
+    "model": "minimax/minimax-m3",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"STREETWEAR\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "STREETWEAR"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.00055847,
+    "seconds": 0.7,
+    "usage": {
+      "in": 1681,
+      "out": 203,
+      "cost": 0.00055847,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "preppy",
+    "model": "minimax/minimax-m3",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": false}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"PREPPY\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": false
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "PREPPY"
+    },
+    "check": {
+      "ok": false,
+      "failed": false,
+      "unmet": [
+        "The only text in the image is on the placard"
+      ],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.00069118,
+    "seconds": 1.1,
+    "usage": {
+      "in": 1682,
+      "out": 341,
+      "cost": 0.00069118,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "vintage",
+    "model": "minimax/minimax-m3",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"VINTAGE\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "VINTAGE"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.00054837,
+    "seconds": 0.7,
+    "usage": {
+      "in": 1683,
+      "out": 192,
+      "cost": 0.00054837,
+      "finish": "stop"
+    }
+  },
+  {
+    "name": "boho",
+    "model": "minimax/minimax-m3",
+    "raw": "{\"answers\": [{\"requirement\": 1, \"met\": true}, {\"requirement\": 2, \"met\": true}, {\"requirement\": 3, \"met\": true}, {\"requirement\": 4, \"met\": true}], \"text_read\": \"BOHO\"}",
+    "parsed": {
+      "answers": [
+        {
+          "requirement": 1,
+          "met": true
+        },
+        {
+          "requirement": 2,
+          "met": true
+        },
+        {
+          "requirement": 3,
+          "met": true
+        },
+        {
+          "requirement": 4,
+          "met": true
+        }
+      ],
+      "text_read": "BOHO"
+    },
+    "check": {
+      "ok": true,
+      "failed": false,
+      "unmet": [],
+      "unanswered": [],
+      "invented": [],
+      "text_ok": true
+    },
+    "cost": 0.0005203,
+    "seconds": 0.9,
+    "usage": {
+      "in": 1682,
+      "out": 163,
+      "cost": 0.0005203,
+      "finish": "stop"
+    }
+  }
+]
